@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste de Câmera na WebView</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; margin-top: 50px; }
+        video { border: 2px solid black; width: 90%; max-width: 400px; background: #eee; }
+        button { font-size: 1.2rem; padding: 10px 20px; }
+        #status { color: red; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <h1>Teste de Câmera</h1>
+    <p>Clique no botão abaixo para iniciar a câmera.</p>
+
+    <video id="videoElement" autoplay playsinline></video>
+    <br>
+    <button id="startButton">Iniciar Câmera</button>
+
+    <p id="status"></p>
+
+    <script>
+        const video = document.getElementById('videoElement');
+        const button = document.getElementById('startButton');
+        const status = document.getElementById('status');
+
+        button.onclick = async function() {
+            status.textContent = "Solicitando permissão...";
+            try {
+                // Pedir acesso ao vídeo (câmera frontal por padrão)
+                const stream = await navigator.mediaDevices.getUserMedia({ 
+                    video: { facingMode: "user" }, // Pede a câmera frontal
+                    audio: false 
+                });
+                
+                // Sucesso!
+                status.textContent = "Câmera ativa!";
+                video.srcObject = stream;
+
+            } catch (err) {
+                // Erro!
+                console.error("Erro ao acessar a câmera:", err);
+                status.textContent = "Erro: " + err.message;
+            }
+        };
+    </script>
+</body>
+</html>
