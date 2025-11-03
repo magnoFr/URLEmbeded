@@ -3,26 +3,54 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Teste de Câmera na WebView</title>
+    <title>Teste de Câmera (Página 1)</title>
     <style>
         body { font-family: sans-serif; text-align: center; margin-top: 50px; }
         video { border: 2px solid black; width: 90%; max-width: 400px; background: #eee; }
-        button { font-size: 1.2rem; padding: 10px 20px; }
+        button, a.button { 
+            font-size: 1.2rem; 
+            padding: 10px 20px; 
+            margin: 10px;
+            display: inline-block;
+            background-color: #007bff;
+            color: white;
+            text-decoration: none;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        a.button-next { background-color: #28a745; }
+        a.button-external { background-color: #ffc107; color: black; } /* Cor nova */
         #status { color: red; font-weight: bold; }
     </style>
 </head>
 <body>
 
-    <h1>Teste de Câmera</h1>
+    <h1>Teste de Câmera (Página 1)</h1>
     <p>Clique no botão abaixo para iniciar a câmera.</p>
 
     <video id="videoElement" autoplay playsinline></video>
     <br>
-    <button id="startButton">Iniciar Câmera</button>
+    <button id="startButton">Iniciar Câmera (Pág 1)</button>
 
     <p id="status"></p>
 
+    <hr style="margin-top: 40px;">
+
+    <p>Escolha seu próximo teste:</p>
+
+    <a href="./pagina2.html" class="button button-next">
+        Ir para Página 2 (Interna)
+    </a>
+
+    <a href="https://webrtc.github.io/samples/src/content/devices/input/" 
+       class="button button-external">
+        Ir para Site Externo
+    </a>
+
+
     <script>
+        // Script da Página 1 (sem mudanças)
         const video = document.getElementById('videoElement');
         const button = document.getElementById('startButton');
         const status = document.getElementById('status');
@@ -30,18 +58,13 @@
         button.onclick = async function() {
             status.textContent = "Solicitando permissão...";
             try {
-                // Pedir acesso ao vídeo (câmera frontal por padrão)
                 const stream = await navigator.mediaDevices.getUserMedia({ 
-                    video: { facingMode: "user" }, // Pede a câmera frontal
+                    video: { facingMode: "user" }, 
                     audio: false 
                 });
-                
-                // Sucesso!
                 status.textContent = "Câmera ativa!";
                 video.srcObject = stream;
-
             } catch (err) {
-                // Erro!
                 console.error("Erro ao acessar a câmera:", err);
                 status.textContent = "Erro: " + err.message;
             }
